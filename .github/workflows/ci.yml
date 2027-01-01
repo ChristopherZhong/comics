@@ -33,7 +33,7 @@ jobs:
           node-version: '26'
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm ci
 
       - name: Check TypeScript project references
         run: npx nx sync:check
