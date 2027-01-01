@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "license": "MIT",
   "private": true,
-  "scripts": {},
+  "scripts": {
+    "prepare": "husky"
+  },
   "dependencies": {
     "@nestjs/common": "^12.8.0",
     "@nestjs/core": "^12.8.0",
@@ -53,11 +55,14 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-playwright": "^2.12.3",
+    "husky": "9.1.7",
     "jest": "~30.5.2",
     "jest-environment-node": "~30.5.2",
     "jest-util": "~30.5.1",
     "jiti": "2.7.0",
     "jsdom": "^31.3.0",
+    "lint-staged": "17.7.1",
+    "markdownlint-cli2": "0.25.0",
     "nx": "24.2.1",
     "prettier": "~3.10.3",
     "prisma": "8.0.1",
