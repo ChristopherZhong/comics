@@ -3,3 +3,8 @@
 /coverage
 /.nx/cache
 /.nx/workspace-data
+
+# Generated files belong here when a generator owns their format, so
+# tooling never rewrites generated output.
+node_modules/
+.agents/sessions/
