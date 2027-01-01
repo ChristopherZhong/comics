@@ -15,7 +15,7 @@ skills read before any change-request operation.
   is empty.
 - **change_request_template**: none (no `.github/pull_request_template.md`
   exists in this repository)
-- **dependency_installer**: `npm ci --legacy-peer-deps`
+- **dependency_installer**: `npm ci`
 
 ## Authorization
 

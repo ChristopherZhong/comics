@@ -40,7 +40,7 @@ jobs:
           node-version: '24'
           cache: npm
       - name: Install lint tooling
-        run: npm ci --ignore-scripts --legacy-peer-deps
+        run: npm ci --ignore-scripts
       - name: Lint Markdown
         run: npx markdownlint-cli2 "AGENTS.md" ".agents/**/*.md"
       - name: Check formatting

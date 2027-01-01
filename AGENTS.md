@@ -130,6 +130,6 @@ This document outlines repository-wide coding conventions, architectural pattern
 ### 6. Testing & Environment Verification
 
 - **Dependencies**:
-  - Use `npm ci --legacy-peer-deps` when installing workspace dependencies.
+  - Use `npm ci` when installing workspace dependencies.
 - **Testing Command**:
   - Run unit tests across backend and frontend using `npx nx run-many -t test` and Vitest / Jest runners.
