@@ -5,7 +5,57 @@
 
 version: 2
 updates:
-  - package-ecosystem: "npm" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: 'npm' # See documentation for possible values
+    directory: '/' # Location of package manifests
     schedule:
-      interval: "weekly"
+      cronjob: '0 1 * * *'
+      interval: 'cron'
+    groups:
+      eslint:
+        patterns:
+          - eslint
+          - 'eslint-*'
+          - '@eslint/*'
+          - typescript-eslint
+          - '@typescript-eslint/*'
+      jest:
+        patterns:
+          - jest
+          - 'jest-*'
+          - '@jest/*'
+          - '@swc/jest'
+          - '@types/jest'
+          - ts-jest
+      nestjs:
+        patterns:
+          - '@nestjs/*'
+      nx:
+        patterns:
+          - nx
+          - '@nx/*'
+      playwright:
+        patterns:
+          - '@playwright/*'
+          - playwright
+          - playwright-core
+      prisma:
+        patterns:
+          - prisma
+          - '@prisma/*'
+      vitest:
+        patterns:
+          - vitest
+          - '@vitest/*'
+      webpack:
+        patterns:
+          - webpack
+          - 'webpack-*'
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      cronjob: '0 1 * * *'
+      interval: 'cron'
+    groups:
+      actions:
+        patterns:
+          - '*'

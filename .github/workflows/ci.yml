@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: 'true'
+
+jobs:
+  ci:
+    name: Lint, typecheck, build, and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          cache: npm
+          cache-dependency-path: package-lock.json
+          node-version: '26'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Check TypeScript project references
+        run: npx nx sync:check
+
+      # Run lint before generating the Prisma client so the generated
+      # (gitignored) sources under apps/backend/src/generated are not linted.
+      - name: Lint
+        run: npx nx run-many -t lint
+
+      # The generated Prisma client is gitignored, so it must be generated
+      # before typechecking, building, or testing the backend. The Prisma
+      # CLI in devDependencies is v8, which dropped `generate`, while
+      # @prisma/client is v7, so use the matching v7 CLI with a minimal
+      # inline config (the repo config imports `prisma/config` from v8).
+      # Simplify this to `npx prisma generate` once the versions align.
+      - name: Generate Prisma client
+        run: |
+          cat > prisma.ci.config.mjs <<'EOF'
+          export default { schema: 'apps/backend/prisma/schema.prisma' };
+          EOF
+          trap 'rm -f prisma.ci.config.mjs' EXIT
+          npx -y -p prisma@7.10.1 prisma generate --config prisma.ci.config.mjs
+
+      # Each target runs in its own invocation: running lint, typecheck,
+      # build, and test concurrently makes typecheck and build race over
+      # shared tsbuildinfo/dist outputs.
+      - name: Typecheck
+        run: npx nx run-many -t typecheck
+
+      - name: Build
+        run: npx nx run-many -t build
+
+      - name: Test
+        run: npx nx run-many -t test
