@@ -76,8 +76,8 @@
     "vite": "^8.4.6",
     "vitest": "~5.1.2",
     "webpack": "^5.114.5",
-    "webpack-cli": "^7.3.4",
-    "webpack-dev-server": "^5.2.7"
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.4.1"
   },
   "workspaces": [
     "apps/*",
